@@ -9,6 +9,7 @@ MindMirror là một nền tảng web hiện đại sử dụng AI để nhận 
 - [Cài Đặt](#-cài-đặt)
 - [Cấu Hình](#-cấu-hình)
 - [Chạy Ứng Dụng](#-chạy-ứng-dụng)
+- [Deploy Lên VPS](#-deploy-lên-vps)
 - [Cấu Trúc Dự Án](#-cấu-trúc-dự-án)
 - [API Documentation](#-api-documentation)
 - [Troubleshooting](#-troubleshooting)
@@ -207,6 +208,44 @@ Frontend sẽ tự động mở tại: `http://localhost:3000`
 
 - Backend Health Check: http://localhost:5000/api/health
 - Frontend: http://localhost:3000
+
+## 🚀 Deploy Lên VPS
+
+Để deploy MindMirror lên VPS (Virtual Private Server), vui lòng xem hướng dẫn chi tiết:
+
+### Tài Liệu Deploy
+
+- **[HUONG_DAN_DEPLOY_VPS.md](./HUONG_DAN_DEPLOY_VPS.md)** - Hướng dẫn chi tiết từng bước
+- **[DEPLOY_CHECKLIST.md](./DEPLOY_CHECKLIST.md)** - Checklist để đảm bảo không bỏ sót bước nào
+- **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Hướng dẫn deploy (phiên bản tiếng Anh)
+
+### Script Tự Động
+
+1. **Cài đặt môi trường tự động:**
+   ```bash
+   # Trên VPS
+   sudo bash deploy-vps.sh
+   ```
+
+2. **Cập nhật code sau này:**
+   ```bash
+   # Trên VPS
+   bash update-deploy.sh
+   ```
+
+### Tóm Tắt Các Bước
+
+1. ✅ Chuẩn bị VPS (Ubuntu 20.04+)
+2. ✅ Cài đặt Node.js, MongoDB, Nginx, PM2
+3. ✅ Upload code lên VPS
+4. ✅ Cấu hình backend (.env)
+5. ✅ Build frontend
+6. ✅ Chạy với PM2
+7. ✅ Cấu hình Nginx
+8. ✅ Cài đặt SSL (nếu có domain)
+9. ✅ Tạo admin user
+
+**Xem chi tiết trong [HUONG_DAN_DEPLOY_VPS.md](./HUONG_DAN_DEPLOY_VPS.md)**
 
 ## 📁 Cấu Trúc Dự Án
 
